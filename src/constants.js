@@ -1,2 +1,2 @@
-export const DB_NAME="youtubePROJ"
+export const DB_NAME="Vuvo"
 

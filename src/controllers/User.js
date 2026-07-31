@@ -1,7 +1,7 @@
 import { asyncyHandler } from "../utils/asyncHandler.js";
 import {apierror} from "../utils/apierror.js"
 import {User} from '../models/user.model.js'
-import { uploadToS3, deleteFromS3 } from '../utils/s3.js'
+import { uploadToR2, deleteFromR2 } from '../utils/r2.js'
 import {apiResponse} from '../utils/apiResponse.js'
 import jwt  from "jsonwebtoken";
 import mongoose from "mongoose";
@@ -80,9 +80,9 @@ const registerUser = asyncyHandler(async (req,res)=>{
         throw new apierror(400,"avatar is required")
        }
 
-//STEP FOUR UPLOAD IN S3
-     const avatar =  await uploadToS3(avatarLocal, "avatars")
-     const Coverimage = await uploadToS3(coverimageLocal, "cover-images")
+//STEP FOUR UPLOAD IN R2
+     const avatar =  await uploadToR2(avatarLocal, "avatars")
+     const Coverimage = await uploadToR2(coverimageLocal, "cover-images")
 
      if (!avatar) {
         throw new apierror(400,"avatar is required")
@@ -328,10 +328,10 @@ const avatarUpdate = asyncyHandler(async(req , res )=>{
 
     const existingUser = await User.findById(req.user._id)
     if (existingUser.avatar) {
-        await deleteFromS3(existingUser.avatar)
+        await deleteFromR2(existingUser.avatar)
     }
 
-    const avatar = await uploadToS3(avatarlocalPath, "avatars")
+    const avatar = await uploadToR2(avatarlocalPath, "avatars")
 
     if (!avatar?.url) {
         throw new apierror(400,"ERROR WHILE UPLOADING")
@@ -367,10 +367,10 @@ const coverimageUpdate = asyncyHandler(async(req , res )=>{
     const existingUser =  await User.findById(req.user._id)
 
     if (existingUser.coverimage) {
-        await deleteFromS3(existingUser.coverimage)
+        await deleteFromR2(existingUser.coverimage)
     } 
 
-    const coverimage = await uploadToS3(coverimagelocalPath, "cover-images")
+    const coverimage = await uploadToR2(coverimagelocalPath, "cover-images")
 
     if (!coverimage?.url) {
         throw new apierror(400,"ERROR WHILE UPLOADING")
