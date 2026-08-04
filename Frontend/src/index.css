@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  * {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    border-radius: 0px;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html.dark {
+  background-color: #0f0f0f;
+  color: #f1f1f1;
+}
+
+html:not(.dark) {
+  background-color: #f9f9f9;
+  color: #0f0f0f;
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #272727;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #cccccc;
+}
+
+/* Utility to hide scrollbars while keeping scrolling functional */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

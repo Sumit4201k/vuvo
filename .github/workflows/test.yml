@@ -11,20 +11,38 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+<<<<<<< HEAD
     - name: Checkout Repository
       uses: actions/checkout@v4
 
     - name: Set up Node.js 20
+=======
+    # 1. Download your code onto the GitHub cloud server
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    # 2. Install Node.js v20
+    - name: Set up Node.js
+>>>>>>> 00237467c7579b3c5f5bff3b6a06334ef8773df4
       uses: actions/setup-node@v4
       with:
         node-version: '20'
 
+<<<<<<< HEAD
+=======
+    # 3. Install your Backend dependencies
+>>>>>>> 00237467c7579b3c5f5bff3b6a06334ef8773df4
     - name: Install Dependencies
       run: |
         cd Backend
         npm ci
 
+<<<<<<< HEAD
     - name: Run Jest Test Suite
+=======
+    # 4. Run your Jest Test Suite (11 tests across 5 test suites)
+    - name: Run Jest Tests
+>>>>>>> 00237467c7579b3c5f5bff3b6a06334ef8773df4
       run: |
         cd Backend
         npm test
