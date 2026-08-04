@@ -45,10 +45,10 @@ const RegisterPage = () => {
 
       // Auto login after successful registration
       const loginRes = await authApi.login({ Email: email, password });
-      const data = loginRes.data;
+      const resData = loginRes.data?.data || loginRes.data;
 
-      const userObj = data.user || data.Createduser || { username, Email: email };
-      const token = data.accessToken || data.AccesTocken;
+      const userObj = resData?.user || resData?.Createduser || resData;
+      const token = resData?.AccesTocken || resData?.accessToken;
 
       setAuth(userObj, token);
       setLoading(false);

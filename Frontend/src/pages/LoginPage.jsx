@@ -35,11 +35,9 @@ const LoginPage = () => {
         : { username: emailOrUsername, password };
 
       const res = await authApi.login(payload);
-      const data = res.data;
-
-      // Extract user & token
-      const userObj = data.user || data.Createduser || { username: emailOrUsername };
-      const token = data.accessToken || data.AccesTocken;
+      const resData = res.data?.data || res.data;
+      const userObj = resData?.user || resData?.Createduser || resData;
+      const token = resData?.AccesTocken || resData?.accessToken || localStorage.getItem('accessToken');
 
       setAuth(userObj, token);
       setLoading(false);
