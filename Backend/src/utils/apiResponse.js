@@ -1,0 +1,13 @@
+class apiResponse {
+    constructor(statusCode,data,message="succes"){
+
+        this.statusCode=statusCode
+        this.data=data
+        this.message=message
+        this.success=statusCode<400
+
+        //<400 because the standarad approch for error info sending is less than 400
+    }
+}
+
+export {apiResponse}
