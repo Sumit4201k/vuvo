@@ -22,14 +22,14 @@ const Videoschema = new Schema({
     },
     duration:{
         type:Number,
-        requiied:true
+        required:true
     },
     views:{
         type:Number,
         default:0
 
     },
-    isOublished:{
+    isPublished:{
         type:Boolean,
         default:true
     },
