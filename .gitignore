@@ -1,0 +1,7 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.env
+
+# Untrack Frontend folder as requested
+Frontend/
