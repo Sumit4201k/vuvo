@@ -1,5 +1,6 @@
 # 🎥 Vuvo Backend — High-Performance Media Streaming & Content Platform API
 
+[![API Tests](https://github.com/Sumit4201k/vuvo/actions/workflows/test.yml/badge.svg)](https://github.com/Sumit4201k/vuvo/actions)
 [![Node.js](https://img.shields.io/badge/Node.js-v20.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express.js-v5.x-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
