@@ -1,0 +1,34 @@
+name: API Automated Tests
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Download your code onto the GitHub cloud server
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    # 2. Install Node.js v20
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    # 3. Install your Backend dependencies
+    - name: Install Dependencies
+      run: |
+        cd Backend
+        npm ci
+
+    # 4. Run your Jest Test Suite (11 tests across 5 test suites)
+    - name: Run Jest Tests
+      run: |
+        cd Backend
+        npm test
