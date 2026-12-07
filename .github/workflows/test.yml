@@ -30,7 +30,8 @@ jobs:
         cd Backend
         npm ci
 
-    - name: Run Backend Jest Tests
+    - name: Run Backend Typecheck & Jest Tests
       run: |
         cd Backend
+        npm run typecheck
         npm test
